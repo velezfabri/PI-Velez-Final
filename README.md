@@ -17,7 +17,7 @@ Lucas Fabricio Velez, Gustavo Nari y Nehuen Gonzalez-Montoro.
 - [Leer el paper completo (PDF, 14 páginas)](https://55jaiio.sadio.org.ar/wp-content/uploads/2026/07/114.pdf)
 - [Consultar las Memorias de ASAID - 55JAIIO](https://55jaiio.sadio.org.ar/memorias/asaid)
 
-> [!IMPORTANT]
+> [!IMPORTANTE]
 > Este proyecto es un prototipo de investigación. No es un producto médico validado y no debe utilizarse para diagnóstico, tratamiento ni toma de decisiones clínicas sin revisión de profesionales especializados.
 
 ## Cómo funciona

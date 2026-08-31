@@ -124,15 +124,6 @@ Para la segmentación de Couinaud, el mejor caso del conjunto interno obtuvo un 
 
 El sistema se aplicó sobre seis estudios del Hospital Tránsito Cáceres de Allende. Los tiempos totales de inferencia estuvieron entre **161 y 780 segundos**, según la profundidad del estudio.
 
-Dos casos fueron segmentados manualmente con 3D Slicer para realizar una comparación exploratoria:
-
-| Paciente | Dice hígado | IoU hígado | Dice Couinaud sin fondo | IoU Couinaud sin fondo |
-| --- | ---: | ---: | ---: | ---: |
-| 3 | 92,97 % | 86,87 % | 65,88 % | 49,99 % |
-| 6 | 94,79 % | 90,10 % | 66,70 % | 50,73 % |
-
-Esta evaluación externa es preliminar: solo dos estudios contaron con referencias manuales y estas no fueron producidas mediante un protocolo formal de anotación clínica multiobservador.
-
 ## Estructura del repositorio
 
 ```text

@@ -118,7 +118,7 @@ Aunque la primera etapa representa dos clases conceptuales -fondo e hígado-, la
 | Segmentación hepática | **97,63 %** | **95,39 %** |
 | Segmentación de Couinaud | **81,56 %** | **70,41 %** |
 
-Para la segmentación de Couinaud, el mejor caso del conjunto interno obtuvo un Dice promedio de **92,67 %** y el caso más difícil obtuvo **67,62 %**.
+Para la segmentación de Couinaud, el mejor caso del conjunto interno obtuvo un Dice promedio de **92,67 %** y el peor caso obtuvo **67,62 %**.
 
 ### Evaluación externa preliminar
 

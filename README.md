@@ -267,49 +267,6 @@ resultados/
 
 Opcionalmente pueden guardarse el mapa de probabilidad hepática y la CT restringida al hígado con `--save_liver_prob` y `--save_ct_masked`.
 
-## Estado actual de reproducibilidad
-
-El repositorio permite estudiar la implementación y reconstruir la metodología, pero todavía necesita algunos elementos para ofrecer una ejecución completamente reproducible:
-
-| Elemento | Estado actual |
-| --- | --- |
-| Arquitectura, carga de datos y entrenamiento | Incluidos |
-| Notebooks de preprocesamiento | Incluidos, con rutas locales y ejecución manual |
-| Métricas e hiperparámetros de modelos seleccionados | Incluidos |
-| Datos de entrenamiento | No incluidos |
-| Checkpoints | No incluidos |
-| Versiones exactas del entorno | No registradas |
-| Pipeline automático de preprocesamiento | No incluido |
-| Generación de `ct_higado_solo` | No incluida |
-| Evaluación automática del conjunto de prueba | No incluida como script |
-
-Además, deben revisarse tres diferencias antes de reentrenar:
-
-1. El script multiclase actual define paciencia 30, mientras que el experimento seleccionado registra paciencia 15.
-2. La ruta predeterminada de inferencia menciona un experimento Couinaud `HP4`, pero los resultados publicados en este repositorio pertenecen a `HP1`.
-3. Los scripts de entrenamiento e inferencia conservan rutas absolutas del entorno original del clúster.
-
-Los archivos `hparams.txt` de cada experimento deben considerarse la referencia de la configuración efectivamente registrada.
-
-## Limitaciones
-
-- Los errores de la segmentación hepática pueden propagarse a la etapa multiclase.
-- Existe variabilidad entre estudios en contraste, orientación, campo de visión, resolución y espesor de corte.
-- El entrenamiento se realizó con un conjunto relativamente acotado de pacientes.
-- La evaluación externa completa fue principalmente cualitativa.
-- Las máscaras de Couinaud presentan límites geométricos que no siempre reflejan la variabilidad vascular observada en la práctica clínica.
-- El sistema no segmenta tumores ni otras lesiones hepáticas.
-
-## Trabajo futuro
-
-- Convertir los notebooks en scripts de preprocesamiento parametrizables.
-- Añadir configuración por línea de comandos o archivos YAML.
-- Publicar un entorno reproducible y los checkpoints si se decide compartirlos.
-- Evaluar validación cruzada y conjuntos clínicos externos anotados por especialistas.
-- Incorporar remuestreo espacial, manejo DICOM y control automático de orientación.
-- Explorar Attention U-Net, Residual U-Net, UNETR y mayor contexto volumétrico.
-- Extender el pipeline a segmentación y localización de lesiones hepáticas.
-
 ## Autoría
 
 **Lucas Fabricio Velez** - Proyecto Integrador de Ingeniería Biomédica, Universidad Nacional de Córdoba.

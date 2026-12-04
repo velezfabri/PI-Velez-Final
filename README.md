@@ -20,7 +20,7 @@ El sistema utiliza una **cascada de dos U-Net 3D**: la primera localiza el híga
 | `higado.pth` | Hígado binario | [Liver_binary_3D_v3_HP4_splitcorregido](experiments/Liver_binary_3D_v3_HP4_splitcorregido/hparams.txt) |
 | `couinaud.pth` | Fondo y ocho segmentos | [multiclass_3D_solohigadomask_v3_HP1_splitcorregido](experiments/multiclass_3D_solohigadomask_v3_HP1_splitcorregido/hparams.txt) |
 
-El módulo procesa la TC en la estación de trabajo y requiere al menos 32 cortes axiales. Aplica el ventaneo original de −200 a 250 HU y la cascada de 32 cortes con paso 8. La prueba técnica de la integración se realizó con checkpoints de prueba en 3D Slicer 5.12.4 en Linux y CPU. Consultá [cómo preparar una release con los pesos de los experimentos](IntegracionSlicer/PUBLICAR.md).
+El módulo procesa la TC en la estación de trabajo y requiere al menos 32 cortes axiales. Aplica el ventaneo original de −200 a 250 HU y la cascada de 32 cortes con paso 8. La prueba técnica de la integración se realizó con checkpoints de prueba en 3D Slicer 5.12.4 en Linux y CPU.
 
 ## Publicación asociada
 

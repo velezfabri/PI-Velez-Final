@@ -1,0 +1,13 @@
+.venv/
+pesos/
+__pycache__/
+*.pth
+*.pt
+*.ckpt
+*.nii
+*.nii.gz
+*.dcm
+*.nrrd
+*.mrb
+
+pesos_release/

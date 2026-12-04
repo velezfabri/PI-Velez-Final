@@ -7,6 +7,21 @@ Este repositorio contiene el código desarrollado para segmentar automáticament
 
 El sistema utiliza una **cascada de dos U-Net 3D**: la primera localiza el hígado y la segunda divide la región hepática en los segmentos I-VIII. El objetivo es explorar una herramienta de apoyo para la planificación quirúrgica hepatobiliar y reducir el trabajo manual necesario para delimitar estas estructuras.
 
+## Inicio rápido en 3D Slicer (Windows)
+
+1. Entrá a [Releases](https://github.com/velezfabri/PI-Velez-Final/releases), abrí **v1.0.0** y descargá de esa misma release **Source code (zip)**, **higado.pth** y **couinaud.pth**. Los tres archivos corresponden a la misma versión.
+2. Extraé el ZIP e instalá [Python 3.11 de 64 bits](https://www.python.org/downloads/windows/) con el lanzador `py`. Hacé doble clic en **Preparar_PI_Velez.cmd**. Este paso instala PyTorch para CPU, NumPy y NiBabel en un entorno local. Copiá ambos `.pth` a la carpeta **pesos** que crea el instalador.
+3. Arrastrá **IntegracionSlicer/CouinaudPIVelez.py** a 3D Slicer. Seleccioná **Add Python scripted modules to the application** y reiniciá si Slicer lo solicita.
+4. Cargá la TC original en HU. Seleccionala en el módulo **Couinaud PI Vélez**, elegí **CPU** y hacé clic en **Segmentar hígado y Couinaud**. Si el campo **Python del modelo** queda vacío, elegí `.venv/Scripts/python.exe` dentro de la carpeta extraída.
+5. Revisá las dos segmentaciones en **Data** y **Segment Editor**. Podés guardar los resultados editables como `.seg.nrrd` en **File → Save**.
+
+| Archivo de la release | Etapa | Corrida de referencia |
+| --- | --- | --- |
+| `higado.pth` | Hígado binario | [Liver_binary_3D_v3_HP4_splitcorregido](experiments/Liver_binary_3D_v3_HP4_splitcorregido/hparams.txt) |
+| `couinaud.pth` | Fondo y ocho segmentos | [multiclass_3D_solohigadomask_v3_HP1_splitcorregido](experiments/multiclass_3D_solohigadomask_v3_HP1_splitcorregido/hparams.txt) |
+
+El módulo procesa la TC en la estación de trabajo y requiere al menos 32 cortes axiales. Aplica el ventaneo original de −200 a 250 HU y la cascada de 32 cortes con paso 8. La prueba técnica de la integración se realizó con checkpoints de prueba en 3D Slicer 5.12.4 en Linux y CPU. Consultá [cómo preparar una release con los pesos de los experimentos](IntegracionSlicer/PUBLICAR.md).
+
 ## Publicación asociada
 
 Una versión resumida de este proyecto fue presentada y publicada como artículo completo en el Simposio Argentino de Inteligencia Artificial y Ciencia de Datos (ASAID), en el marco de las 55JAIIO 2026:
@@ -141,7 +156,7 @@ El sistema se aplicó sobre seis estudios del Hospital Tránsito Cáceres de All
 └── README.md
 ```
 
-Los directorios de experimentos incluyen hiperparámetros, curvas por época, tiempos de entrenamiento y métricas agregadas o por archivo. Los checkpoints no están incluidos.
+Los directorios de experimentos incluyen hiperparámetros, curvas por época, tiempos de entrenamiento y métricas agregadas o por archivo. Los checkpoints se distribuyen como archivos adjuntos en la release correspondiente.
 
 ## Instalación
 
